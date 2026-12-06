@@ -133,9 +133,9 @@ corepack pnpm test:e2e
 corepack pnpm build
 ```
 
-Los pushes a `main` activan la integración Git de Vercel, que es el mecanismo que publica actualmente el sitio. El workflow de GitHub contiene un segundo despliegue redundante mediante Vercel CLI; ese job seguirá fallando mientras `VERCEL_PROJECT_ID` no esté configurado y conviene configurarlo o retirarlo.
+Los pushes a `main` activan la integración Git de Vercel. GitHub Actions verifica lint, pruebas unitarias, E2E y build; no ejecuta un segundo despliegue mediante Vercel CLI. Antes de fusionar cambios, deben aprobarse las verificaciones del PR y la preview. La protección de ramas debe configurarse y verificarse por separado.
 
-El workflow Docker es independiente de la producción en Vercel. Para volverlo operativo necesita credenciales válidas de Docker Hub y las variables públicas de Supabase durante el build, o debe retirarse si Docker ya no forma parte de la estrategia.
+El workflow Docker es independiente de Vercel y se ejecuta manualmente con workflow_dispatch. Por defecto solo construye la imagen; para publicar en Docker Hub se debe activar explícitamente publish y configurar credenciales válidas. El build requiere las variables públicas de Supabase. La ruta Docker requiere validación independiente antes de utilizarla para producción.
 
 ## Documentación
 
